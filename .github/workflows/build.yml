@@ -15,7 +15,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+        with:
+          # o default do action é "tools platform-tools"; o pacote 'tools' foi
+          # removido dos repositórios e faz o sdkmanager sair com erro 1
+          packages: platform-tools
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v3
       - run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon
         working-directory: android
