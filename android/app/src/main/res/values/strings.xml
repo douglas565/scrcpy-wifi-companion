@@ -33,6 +33,7 @@
 
     <string name="section_actions">ATALHOS</string>
     <string name="button_open_wireless">Abrir depuração sem fio</string>
+    <string name="button_open_wifi">Abrir configurações de Wi-Fi</string>
     <string name="button_open_dev">Abrir opções do desenvolvedor</string>
     <string name="button_battery">Desativar otimização de bateria</string>
 
@@ -44,6 +45,7 @@
     <string name="section_details">DETALHES</string>
     <string name="detail_last_check">Última verificação: %1$s</string>
     <string name="detail_last_error">Última falha: %1$s</string>
+    <string name="detail_never_checked">Última verificação: ainda não</string>
     <string name="button_try_again">Tentar de novo</string>
     <string name="button_stop">Desligar</string>
 
@@ -54,8 +56,12 @@
     <string name="notif_waiting">Toque para permitir a depuração sem fio nesta rede</string>
     <string name="notif_off">Depuração sem fio desligada</string>
     <string name="notif_action_stop">Desligar</string>
+    <string name="notif_boot_blocked">O Android bloqueou a religação automática. Abra o Scrcpy Wi-Fi e ligue “Religar após reiniciar”.</string>
 
     <string name="toast_permission_denied">Sem permissão para escrever o ajuste. Copie e rode o comando acima.</string>
     <string name="toast_write_failed">O sistema recusou a ativação automática. Abra a depuração sem fio e permita nesta rede.</string>
     <string name="battery_tip">Para o app não ser pausado, permita que ele funcione sem economia de bateria.</string>
+
+    <string name="menu_about">Sobre</string>
+    <string name="about_message">Scrcpy Wi-Fi %1$s\n\nMantém a Depuração sem fio do Android ativa para o Scrcpy Wi-Fi Companion no PC.</string>
 </resources>
