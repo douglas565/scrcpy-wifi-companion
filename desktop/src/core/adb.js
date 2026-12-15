@@ -35,9 +35,10 @@ class AdbClient {
         try {
           if (process.platform === 'win32' && child.pid) {
             defaultSpawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true });
-          } else {
-            child.kill('SIGKILL');
           }
+          // semantics: SIGKILL direto no filho também no Windows — garante o 'close'
+          // mesmo quando o taskkill não encontra o PID (ex.: child de teste/fake).
+          if (child.kill) child.kill('SIGKILL');
         } catch {
           /* ignore */
         }
