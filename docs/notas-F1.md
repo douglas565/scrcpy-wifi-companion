@@ -14,3 +14,9 @@ Divergências mínimas encontradas ao executar o contrato da F0:
 
 3. **`desktop/vendor/` e `runs/` são gitignored** (SPEC §2/§10). As evidências de execução ficam em `runs/`
    (não versionado) e são citadas no relatório da fase.
+
+4. **Postinstall do Electron 45.7.0 neste LXC 100.** `node node_modules/electron/install.js` abortou com
+   `Illegal instruction` (rc 132) e deixou `node_modules/electron/dist` incompleto. Contorno local: baixar
+   `electron-v45.7.0-linux-x64.zip` do release oficial v45.7.0, extrair em `node_modules/electron/dist/` e
+   gravar `node_modules/electron/path.txt` = `electron`. `node_modules/.bin/electron --version` → `v45.7.0`.
+   Em máquina/CI normal o postinstall do pacote `electron` faz isso sozinho (`node_modules` não é versionado).
