@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "lockedAt": "2026-12-15",
+  "project": "scrcpy-wifi-companion",
+  "version": "0.1.0",
+  "scrcpy": {
+    "version": "5.1",
+    "asset": "scrcpy-win64-v5.1.zip",
+    "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-win64-v5.1.zip",
+    "sizeBytes": 11573911,
+    "sha256": "c605b06a5875f54dcceecc499dcee0eca0e3102ecfacf738660c12dbcbdc78d4",
+    "bundledAdbVersion": "37.0.4",
+    "bundledServerSha256": "7adb82c9634e015df3b34d7eef44a2a0fde4cd2a5d302a886e438e47f15c1739",
+    "source": "https://github.com/Genymobile/scrcpy/releases/tag/v5.1",
+    "sha256Source": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/SHA256SUMS.txt"
+  },
+  "adb": {
+    "windowsBundledVersion": "37.0.4",
+    "platformToolsVersion": "37.0.3",
+    "platformToolsUrl": "https://dl.google.com/android/repository/platform-tools-latest-linux.zip",
+    "commandsVerified": ["mdns services", "mdns check", "pair HOST:PORT CODE", "connect HOST:PORT", "devices -l", "server-status"]
+  },
+  "node": {
+    "version": "22.24.0",
+    "engines": ">=22.12.0",
+    "npm": "10.9.9"
+  },
+  "electron": {
+    "version": "45.7.0",
+    "electronBuilder": "26.18.0"
+  },
+  "java": {
+    "version": "17",
+    "vendor": "Temurin",
+    "build": "17.0.21.1"
+  },
+  "android": {
+    "gradle": "8.14.9",
+    "agp": "8.13.2",
+    "kotlin": "2.2.21",
+    "compileSdk": 36,
+    "targetSdk": 36,
+    "minSdk": 30,
+    "buildTools": "36.0.0",
+    "platform": "android-36",
+    "libraries": {
+      "com.google.android.material:material": "1.14.0",
+      "androidx.constraintlayout:constraintlayout": "2.2.2",
+      "androidx.core:core-ktx": "1.19.1",
+      "androidx.appcompat:appcompat": "1.8.0",
+      "androidx.activity:activity-ktx": "1.13.0",
+      "androidx.lifecycle:lifecycle-service": "2.11.1"
+    }
+  },
+  "githubActions": {
+    "actions/checkout": "v4",
+    "actions/setup-java": "v4",
+    "actions/setup-node": "v4",
+    "android-actions/setup-android": "v3",
+    "gradle/actions/setup-gradle": "v3",
+    "actions/upload-artifact": "v4",
+    "actions/download-artifact": "v4",
+    "publish": false
+  },
+  "appIds": {
+    "androidPackage": "com.douglas565.scrcpywifi",
+    "desktopAppId": "com.douglas565.scrcpywificompanion",
+    "desktopProductName": "Scrcpy Wi-Fi Companion"
+  },
+  "adbIsolation": {
+    "serverPort": 5038,
+    "fallbackPorts": [5039, 5040],
+    "androidUserHome": "<userData>/android",
+    "env": {
+      "ADB_MDNS": "1",
+      "ADB_MDNS_OPENSCREEN": "0"
+    }
+  }
+}

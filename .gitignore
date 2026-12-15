@@ -1,0 +1,28 @@
+# Node / Electron
+node_modules/
+desktop/dist/
+desktop/vendor/
+desktop/resources/companion.apk
+desktop/downloaded-apk/
+*.log
+npm-debug.log*
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.apk
+*.keystore
+*.jks
+
+# Ferramentas / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Evidências locais de execução (logs de prova)
+runs/

@@ -1,0 +1,65 @@
+name: build
+on: [workflow_dispatch, push]
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v3
+      - run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon
+        working-directory: android
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk scrcpy-wifi-companion-${{ github.sha }}-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: scrcpy-wifi-companion-*-debug.apk
+  desktop:
+    needs: android
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.24.0'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Baixar e verificar scrcpy 5.1
+        working-directory: desktop
+        run: |
+          node scripts/fetch-scrcpy.mjs
+          node scripts/verify-checksums.mjs
+      - name: Instalar dependências
+        working-directory: desktop
+        run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: desktop/downloaded-apk
+      - name: Embutir APK
+        working-directory: desktop
+        run: |
+          New-Item -ItemType Directory -Force resources | Out-Null
+          Copy-Item (Get-ChildItem downloaded-apk -Filter *.apk | Select-Object -First 1).FullName resources/companion.apk
+      - name: Testes unitários
+        working-directory: desktop
+        run: npm test
+      - name: Empacotar Windows
+        working-directory: desktop
+        run: npx electron-builder --win nsis --x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-windows
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.blockmap
