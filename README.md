@@ -57,7 +57,7 @@ O app companheiro só consegue religar a Depuração sem fio depois de reiniciar
   O `adb.exe` está dentro da pasta de instalação, em `resources\vendor\scrcpy\adb.exe` (ou use o `adb` do seu Android SDK). Exemplo com o caminho completo:
 
   ```
-  "C:\Users\<seu-usuario>\AppData\Local\Programs\scrcpy-wifi-companion\resources\vendor\scrcpy\adb.exe" shell pm grant com.douglas565.scrcpywifi android.permission.WRITE_SECURE_SETTINGS
+  "C:\Users\<seu-usuario>\AppData\Local\Programs\Scrcpy Wi-Fi Companion\resources\vendor\scrcpy\adb.exe" shell pm grant com.douglas565.scrcpywifi android.permission.WRITE_SECURE_SETTINGS
   ```
 
 Depois, abra o app **Scrcpy Wi-Fi** no celular, ligue o interruptor **“Religar após reiniciar”** e, se pedir, toque em **“Desativar otimização de bateria”**.
