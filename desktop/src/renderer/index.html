@@ -15,23 +15,218 @@
     <link rel="stylesheet" href="styles/states.css" />
   </head>
   <body>
-    <div id="app" class="app">
+    <div id="app" class="app" data-state="DESCONECTADO">
       <header class="header">
-        <span class="brand"><img src="assets/icon.svg" alt="" width="20" height="20" /> Scrcpy Wi-Fi</span>
-        <span id="statusPill" class="status-pill" role="status" aria-live="polite">Desconectado</span>
+        <span class="brand">
+          <img src="assets/icon.svg" alt="" width="20" height="20" aria-hidden="true" />
+          <span>Scrcpy Wi-Fi</span>
+        </span>
+        <div class="header-actions">
+          <button id="themeBtn" class="icon-btn" type="button" aria-label="Alternar tema" title="Alternar tema">☀</button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Configurações" title="Configurações">⚙</button>
+        </div>
       </header>
-      <main id="view" class="view" aria-live="polite">
-        <section class="card">
-          <h1 class="title">Vamos conectar seu celular</h1>
-          <p class="body" id="heroBody">Carregando…</p>
+
+      <main id="main" class="main">
+        <section id="stateView" class="view" aria-live="polite">
+          <div class="illustration-wrap">
+            <img id="stateIllustration" class="illustration" src="assets/estado-desconectado.svg" alt="" aria-hidden="true" />
+          </div>
+
+          <article id="heroCard" class="card hero-card">
+            <div class="hero-top">
+              <span id="statusPill" class="status-pill" role="status" aria-live="polite">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="statusText">Desconectado · procurando na rede…</span>
+              </span>
+              <span id="audioBadge" class="chip" hidden></span>
+            </div>
+            <h1 id="stateTitle" class="title">Vamos conectar seu celular</h1>
+            <p id="stateBody" class="body">Carregando…</p>
+            <p id="pairEndpointLine" class="endpoint-line" hidden></p>
+          </article>
+
+          <article id="discoveryCard" class="card">
+            <h2 class="heading">Passo a passo</h2>
+            <ol class="step-list" id="stepList">
+              <li><span class="step-num">1</span><span id="step1">Ligue a Depuração sem fio no celular</span></li>
+              <li><span class="step-num">2</span><span id="step2">Instale o app Scrcpy Wi-Fi no celular (só na primeira vez)</span></li>
+              <li><span class="step-num">3</span><span id="step3">Toque em “Procurar celular” — o resto é com a gente</span></li>
+            </ol>
+            <p id="discoveryHint" class="hint">Procurando na rede…</p>
+          </article>
+
+          <article id="pairingCard" class="card" hidden>
+            <h2 class="heading">Código de 6 dígitos</h2>
+            <p id="pairHelper" class="body">O código aparece só enquanto a janela de pareamento estiver aberta no celular.</p>
+            <label class="sr-only" for="pairCode">Código de 6 dígitos</label>
+            <input
+              id="pairCode"
+              class="code-input"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="6"
+              placeholder="••••••"
+              aria-describedby="pairError"
+            />
+            <p id="pairError" class="error-text" role="alert" hidden></p>
+          </article>
+
+          <article id="reconnectCard" class="card reconnect-card" hidden>
+            <h2 class="heading">Reconectando…</h2>
+            <p id="reconnectBody" class="body"></p>
+          </article>
+
+          <article id="deviceCard" class="card device-card" hidden>
+            <h2 id="deviceTitle" class="heading">Celular conectado</h2>
+            <p id="deviceMeta" class="body"></p>
+            <div class="endpoint-row">
+              <span id="deviceEndpoint" class="mono endpoint-text">—</span>
+              <button id="copyEndpointBtn" class="icon-btn" type="button" aria-label="Copiar endereço" title="Copiar endereço">⧉</button>
+            </div>
+          </article>
+
+          <article id="companionCard" class="card companion-card" hidden>
+            <h2 class="heading">App companheiro</h2>
+            <p id="companionText" class="body">Instale no celular para ele religar a depuração sem fio sozinho depois de reiniciar.</p>
+            <button id="installCompanionBtn" class="secondary-btn" type="button">Instalar app companheiro</button>
+          </article>
+
+          <article id="errorCard" class="card error-card" hidden>
+            <h2 class="heading">O que conferir</h2>
+            <p id="errorHint" class="body"></p>
+            <details id="techDetails" class="tech-details">
+              <summary>Detalhes técnicos</summary>
+              <p id="techCode" class="mono"></p>
+            </details>
+          </article>
+
+          <div id="actions" class="actions">
+            <button id="primaryBtn" class="primary-btn" type="button">Procurar celular</button>
+            <button id="secondaryBtn" class="secondary-btn" type="button">Inserir IP e porta</button>
+            <button id="tertiaryBtn" class="ghost-btn" type="button" hidden>Copiar diagnóstico</button>
+          </div>
+
+          <article id="logsCard" class="card logs-card" hidden>
+            <details id="logsDetails" open>
+              <summary class="heading">Registro</summary>
+              <pre id="logPanel" class="log-panel">Nada por aqui ainda. Os eventos da conexão aparecem aqui.</pre>
+              <div class="logs-actions">
+                <button id="copyDiagBtn" class="ghost-btn" type="button">Copiar diagnóstico</button>
+              </div>
+            </details>
+          </article>
         </section>
-        <section class="card" id="logCard">
-          <h2 class="heading">Registro</h2>
-          <pre id="logPanel" class="log-panel">Nada por aqui ainda. Os eventos da conexão aparecem aqui.</pre>
+
+        <section id="settingsView" class="view settings-view" hidden>
+          <div class="settings-header">
+            <button id="settingsBackBtn" class="ghost-btn" type="button">‹ Voltar</button>
+            <h1 class="title-sm">Configurações</h1>
+          </div>
+
+          <article class="card">
+            <h2 class="section-label">Conexão</h2>
+            <label class="switch-row">
+              <span>Iniciar espelhamento automaticamente</span>
+              <input id="cfgAutoStart" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <span>Reconectar automaticamente</span>
+              <input id="cfgAutoReconnect" type="checkbox" />
+            </label>
+          </article>
+
+          <article class="card">
+            <h2 class="section-label">Áudio</h2>
+            <label class="field-row">
+              <span>Fonte do áudio</span>
+              <select id="cfgAudioSource">
+                <option value="auto">Automático</option>
+                <option value="playback">Capturar reprodução (Android 13+)</option>
+                <option value="output">Saída do celular (Android 11+)</option>
+                <option value="none">Sem áudio</option>
+              </select>
+            </label>
+            <label class="switch-row">
+              <span>Manter o som no celular</span>
+              <input id="cfgKeepAudio" type="checkbox" />
+            </label>
+            <p class="hint">Disponível com “Capturar reprodução” no Android 13+.</p>
+            <label class="field-row">
+              <span>Codec de áudio</span>
+              <select id="cfgAudioCodec">
+                <option value="auto">Automático</option>
+                <option value="opus">Opus</option>
+                <option value="aac">AAC</option>
+              </select>
+            </label>
+          </article>
+
+          <article class="card">
+            <h2 class="section-label">Vídeo</h2>
+            <label class="field-row">
+              <span>Tamanho máximo</span>
+              <select id="cfgMaxSize">
+                <option value="0">Original</option>
+                <option value="1280">1280 px</option>
+                <option value="1024">1024 px</option>
+                <option value="800">800 px</option>
+              </select>
+            </label>
+            <label class="field-row">
+              <span>Taxa de bits</span>
+              <select id="cfgBitRate">
+                <option value="12M">12 Mbps</option>
+                <option value="8M">8 Mbps</option>
+                <option value="4M">4 Mbps</option>
+              </select>
+            </label>
+          </article>
+
+          <article class="card">
+            <h2 class="section-label">Aparência</h2>
+            <label class="field-row">
+              <span>Tema</span>
+              <select id="cfgTheme">
+                <option value="system">Sistema</option>
+                <option value="light">Claro</option>
+                <option value="dark">Escuro</option>
+              </select>
+            </label>
+          </article>
+
+          <article class="card">
+            <h2 class="section-label">Sobre</h2>
+            <p id="aboutVersions" class="body"></p>
+            <button id="openLogsBtn" class="secondary-btn" type="button">Abrir pasta de logs</button>
+          </article>
         </section>
       </main>
+
       <footer id="footer" class="footer">Versão 0.1.0</footer>
     </div>
+
+    <div id="manualModal" class="modal-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+        <h2 id="manualTitle" class="title-sm">Inserir IP e porta</h2>
+        <p class="body">Digite o endereço que aparece no app do celular, na seção “Endereço para o PC”.</p>
+        <form id="manualForm" novalidate>
+          <label class="field-label" for="manualIp">IP</label>
+          <input id="manualIp" class="text-input" type="text" placeholder="192.168.0.23" autocomplete="off" aria-describedby="manualIpError" />
+          <p id="manualIpError" class="error-text" role="alert" hidden></p>
+          <label class="field-label" for="manualPort">Porta</label>
+          <input id="manualPort" class="text-input" type="text" inputmode="numeric" placeholder="41023" autocomplete="off" aria-describedby="manualPortError" />
+          <p id="manualPortError" class="error-text" role="alert" hidden></p>
+          <div class="modal-actions">
+            <button id="manualConnectBtn" class="primary-btn" type="submit">Conectar</button>
+            <button id="manualCancelBtn" class="secondary-btn" type="button">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <script type="module" src="js/app.js"></script>
   </body>
 </html>

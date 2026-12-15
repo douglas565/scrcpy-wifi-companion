@@ -15,6 +15,7 @@
   justify-content: space-between;
   gap: 12px;
   height: 48px;
+  flex: 0 0 auto;
 }
 
 .brand {
@@ -22,12 +23,38 @@
   align-items: center;
   gap: 8px;
   font-weight: 600;
+  font-size: 15px;
+  min-width: 0;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.main {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .view {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+}
+
+.illustration-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.illustration {
+  height: 120px;
+  max-width: 100%;
+  width: auto;
 }
 
 .footer {
@@ -35,6 +62,35 @@
   color: var(--text-subtle);
   font-size: 12.5px;
   padding-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.settings-view .card {
+  padding: 16px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: var(--overlay);
+  z-index: 40;
+}
+
+@media (max-width: 519px) {
+  .brand span:last-child {
+    font-size: 14px;
+  }
 }
 
 @media (min-width: 720px) {
@@ -47,14 +103,32 @@
     width: 100%;
     margin: 0 auto;
   }
+
+  .illustration {
+    height: 150px;
+  }
+
+  .modal-actions {
+    flex-direction: row-reverse;
+  }
+
+  .modal-actions .primary-btn,
+  .modal-actions .secondary-btn {
+    width: auto;
+    flex: 1 1 0;
+  }
 }
 
 @media (min-width: 1024px) {
   .view {
-    max-width: none;
+    max-width: 1120px;
     display: grid;
     grid-template-columns: minmax(380px, 440px) 1fr;
     align-items: start;
     gap: 24px;
+  }
+
+  .illustration-wrap {
+    grid-column: 1;
   }
 }

@@ -29,6 +29,46 @@
   color: var(--danger);
 }
 
+/* Hero card tint por estado */
+[data-state="DESCOBERTO"] .hero-card {
+  border-color: var(--info);
+  background: var(--info-soft);
+}
+
+[data-state="PAREANDO"] .hero-card,
+[data-state="RECONEXIONANDO"] .hero-card {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+}
+
+[data-state="CONECTADO"] .hero-card {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+[data-state="TRANSMITINDO"] .hero-card {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+[data-state="ERRO"] .hero-card {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+[data-state="DESCOBERTO"] .hero-card .body,
+[data-state="PAREANDO"] .hero-card .body,
+[data-state="RECONEXIONANDO"] .hero-card .body,
+[data-state="CONECTADO"] .hero-card .body,
+[data-state="TRANSMITINDO"] .hero-card .body,
+[data-state="ERRO"] .hero-card .body {
+  color: var(--text);
+}
+
+[data-state="ERRO"] .error-card {
+  border-color: var(--danger);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-state="RECONEXIONANDO"] .status-pill {
     animation: pulse 1.6s ease-in-out infinite;
@@ -42,5 +82,12 @@
     50% {
       opacity: 0.6;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -6,6 +6,8 @@ const pkg = require('../../package.json');
 const { getPaths } = require('./env');
 const { registerIpc } = require('./ipc');
 const { createMainWindow } = require('./window');
+const { createConfigStore } = require('../core/configStore');
+const { runSmoke } = require('./smoke');
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -23,9 +25,15 @@ if (!gotLock) {
     }
   });
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     const paths = getPaths(app);
-    registerIpc({ paths, pkg, scrcpyVersion: '5.1', adbVersion: '37.0.4' });
+    const store = createConfigStore(paths.configFile);
+    const config = store.getConfig();
+
+    await registerIpc(
+      { paths, pkg, scrcpyVersion: '5.1', adbVersion: '37.0.4' },
+      () => mainWindow,
+    );
 
     const menu = Menu.buildFromTemplate([
       {
@@ -50,14 +58,33 @@ if (!gotLock) {
     ]);
     Menu.setApplicationMenu(menu);
 
+    const iconPath = path.join(__dirname, '..', '..', 'resources', 'icon.ico');
     mainWindow = createMainWindow({
-      iconPath: path.join(__dirname, '..', '..', 'resources', 'icon.ico'),
+      width: config.ui.window.width,
+      height: config.ui.window.height,
+      iconPath,
+      store,
     });
+
+    if (process.env.COMPANION_SMOKE === '1') {
+      mainWindow.webContents.once('did-finish-load', () => {
+        const outDir = path.resolve(__dirname, '..', '..', '..', 'docs', 'ui', 'screenshots');
+        runSmoke(mainWindow, outDir)
+          .then(() => app.quit())
+          .catch((err) => {
+            console.error('[smoke] erro', err);
+            app.quit();
+          });
+      });
+    }
 
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) {
         mainWindow = createMainWindow({
-          iconPath: path.join(__dirname, '..', '..', 'resources', 'icon.ico'),
+          width: config.ui.window.width,
+          height: config.ui.window.height,
+          iconPath,
+          store,
         });
       }
     });
