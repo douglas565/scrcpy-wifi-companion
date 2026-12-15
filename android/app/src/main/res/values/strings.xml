@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scrcpy Wi-Fi</string>
+
+    <string name="hero_active_title">Depuração sem fio ativa</string>
+    <string name="hero_active_body">O celular está visível na rede. Abra o Scrcpy Wi-Fi no PC para espelhar.</string>
+    <string name="hero_off_title">Depuração sem fio desligada</string>
+    <string name="hero_off_body">Ative o interruptor abaixo para o app manter a depuração sem fio ligada.</string>
+    <string name="hero_no_perm_title">Falta uma permissão</string>
+    <string name="hero_no_perm_body">O app precisa de um comando único no PC para ligar a depuração sem fio sozinho.</string>
+    <string name="hero_no_wifi_title">Sem Wi-Fi</string>
+    <string name="hero_no_wifi_body">Conecte o celular a uma rede Wi-Fi para a depuração sem fio funcionar.</string>
+    <string name="hero_consent_title">A rede precisa da sua permissão</string>
+    <string name="hero_consent_body">Toque em “Abrir depuração sem fio” e permita nesta rede. Marque “Sempre permitir nesta rede”.</string>
+    <string name="hero_pairing_title">Pareamento aberto</string>
+    <string name="hero_pairing_body">No PC, escolha “Parear” e digite o código de 6 números que aparece no celular.</string>
+
+    <string name="section_address">ENDEREÇO PARA O PC</string>
+    <string name="address_label">IP e porta atuais</string>
+    <string name="address_waiting">Aguardando o sistema…</string>
+    <string name="address_hint">Use este endereço se o app do PC não encontrar o celular sozinho.</string>
+    <string name="address_pairing_label">Endereço de pareamento</string>
+    <string name="button_copy">Copiar</string>
+    <string name="copied">Copiado</string>
+
+    <string name="section_switch">MANTER LIGADA</string>
+    <string name="switch_title">Religar após reiniciar</string>
+    <string name="switch_desc">Quando o Wi-Fi voltar ou o celular reiniciar, o app tenta ligar a depuração sem fio de novo.</string>
+
+    <string name="section_permission">PERMISSÃO NECESSÁRIA</string>
+    <string name="permission_rationale">Copie o comando e rode uma vez no PC com o celular conectado por USB ou já pareado.</string>
+    <string name="button_copy_command">Copiar comando</string>
+
+    <string name="section_actions">ATALHOS</string>
+    <string name="button_open_wireless">Abrir depuração sem fio</string>
+    <string name="button_open_dev">Abrir opções do desenvolvedor</string>
+    <string name="button_battery">Desativar otimização de bateria</string>
+
+    <string name="section_howto">COMO FUNCIONA</string>
+    <string name="howto_1">1. Rode o comando acima uma vez (só na primeira vez).</string>
+    <string name="howto_2">2. Ligue o interruptor “Religar após reiniciar”.</string>
+    <string name="howto_3">3. No PC, abra o Scrcpy Wi-Fi e toque em “Procurar celular”.</string>
+
+    <string name="section_details">DETALHES</string>
+    <string name="detail_last_check">Última verificação: %1$s</string>
+    <string name="detail_last_error">Última falha: %1$s</string>
+    <string name="button_try_again">Tentar de novo</string>
+    <string name="button_stop">Desligar</string>
+
+    <string name="status_channel_name">Status da depuração sem fio</string>
+    <string name="status_channel_desc">Mostra se a depuração sem fio está ativa e o endereço para o PC</string>
+    <string name="notif_title">Scrcpy Wi-Fi ativo</string>
+    <string name="notif_active">Depuração sem fio ligada · %1$s</string>
+    <string name="notif_waiting">Toque para permitir a depuração sem fio nesta rede</string>
+    <string name="notif_off">Depuração sem fio desligada</string>
+    <string name="notif_action_stop">Desligar</string>
+
+    <string name="toast_permission_denied">Sem permissão para escrever o ajuste. Copie e rode o comando acima.</string>
+    <string name="toast_write_failed">O sistema recusou a ativação automática. Abra a depuração sem fio e permita nesta rede.</string>
+    <string name="battery_tip">Para o app não ser pausado, permita que ele funcione sem economia de bateria.</string>
+</resources>
