@@ -46,6 +46,45 @@
   min-width: 0;
 }
 
+/* F4: a ação principal fica logo após o cartão hero, antes do passo a passo. */
+#stateView > * {
+  order: 10;
+}
+
+#stateView > .illustration-wrap {
+  order: 1;
+}
+
+#stateView > .hero-card {
+  order: 2;
+}
+
+#stateView > #actions {
+  order: 3;
+}
+
+/* Quando o código de 6 dígitos está em cena, ele vem antes dos botões. */
+#app[data-pairing='true'] .illustration-wrap {
+  display: none;
+}
+
+#app[data-pairing='true'] #pairingCard {
+  order: 3;
+}
+
+#app[data-pairing='true'] #actions {
+  order: 4;
+}
+
+/* No erro, "O que conferir" aparece antes de "Tentar novamente". */
+#app[data-state='ERRO'] #errorCard {
+  order: 3;
+}
+
+#app[data-state='ERRO'] #actions {
+  order: 4;
+}
+
 .illustration-wrap {
   display: flex;
   justify-content: center;

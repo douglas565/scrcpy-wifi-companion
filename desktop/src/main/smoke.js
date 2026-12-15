@@ -101,6 +101,28 @@ async function runSmoke(win, outDir) {
   for (const { name, snap } of snapshots) {
     win.webContents.send('state:update', snap);
     await wait(350);
+    const geom = await win.webContents.executeJavaScript(`(() => {
+      const rect = (sel) => {
+        const el = document.querySelector(sel);
+        if (!el || el.hidden || el.offsetParent === null) return null;
+        const b = el.getBoundingClientRect();
+        return { top: Math.round(b.top), bottom: Math.round(b.bottom) };
+      };
+      return {
+        viewport: { w: window.innerWidth, h: window.innerHeight },
+        hero: rect('#heroCard'),
+        actions: rect('#actions'),
+        primary: rect('#primaryBtn'),
+        secondary: rect('#secondaryBtn'),
+        pairing: rect('#pairingCard'),
+        error: rect('#errorCard'),
+      };
+    })()`);
+    const vh = geom.viewport.h;
+    const primaryFold = Boolean(geom.primary && geom.primary.bottom <= vh);
+    console.log(
+      `[smoke] ${name} dobra=${vh}px primary=${geom.primary ? geom.primary.top + '-' + geom.primary.bottom : 'oculto'} visibleSemRolagem=${primaryFold} ordem=${JSON.stringify({ hero: geom.hero, actions: geom.actions })}`,
+    );
     const image = await win.webContents.capturePage();
     const file = path.join(outDir, `${name}.png`);
     fs.writeFileSync(file, image.toPNG());

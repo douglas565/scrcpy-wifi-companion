@@ -7,14 +7,14 @@
 const STATES_UI = Object.freeze({
   DESCONECTADO: Object.freeze({
     title: 'Vamos conectar seu celular',
-    body: 'Deixe o celular e o PC na mesma rede Wi-Fi. O app encontra o aparelho sozinho e inicia o espelhamento com vídeo e áudio.',
-    status: 'Desconectado · procurando na rede…',
+    body: 'Deixe o celular e o PC na mesma rede Wi-Fi. Toque em “Procurar celular” para o app encontrar o aparelho e iniciar o espelhamento com vídeo e áudio.',
+    status: 'Desconectado · toque em “Procurar celular”',
     primary: 'Procurar celular',
     secondary: 'Inserir IP e porta',
     step1: 'Ligue a Depuração sem fio no celular',
     step2: 'Instale o app Scrcpy Wi-Fi no celular (só na primeira vez)',
     step3: 'Toque em “Procurar celular” — o resto é com a gente',
-    discovery: 'Procurando na rede…',
+    discovery: 'Toque em “Procurar celular” para começar.',
     discoveryTimeout:
       'Ainda não achamos o celular. Confira a Depuração sem fio ou use “Inserir IP e porta”.',
   }),

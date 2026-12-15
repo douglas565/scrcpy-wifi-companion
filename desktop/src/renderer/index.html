@@ -37,7 +37,7 @@
             <div class="hero-top">
               <span id="statusPill" class="status-pill" role="status" aria-live="polite">
                 <span class="dot" aria-hidden="true"></span>
-                <span id="statusText">Desconectado · procurando na rede…</span>
+                <span id="statusText">Desconectado · toque em “Procurar celular”</span>
               </span>
               <span id="audioBadge" class="chip" hidden></span>
             </div>
@@ -46,6 +46,12 @@
             <p id="pairEndpointLine" class="endpoint-line" hidden></p>
           </article>
 
+          <div id="actions" class="actions">
+            <button id="primaryBtn" class="primary-btn" type="button">Procurar celular</button>
+            <button id="secondaryBtn" class="secondary-btn" type="button">Inserir IP e porta</button>
+            <button id="tertiaryBtn" class="ghost-btn" type="button" hidden>Copiar diagnóstico</button>
+          </div>
+
           <article id="discoveryCard" class="card">
             <h2 class="heading">Passo a passo</h2>
             <ol class="step-list" id="stepList">
@@ -53,7 +59,7 @@
               <li><span class="step-num">2</span><span id="step2">Instale o app Scrcpy Wi-Fi no celular (só na primeira vez)</span></li>
               <li><span class="step-num">3</span><span id="step3">Toque em “Procurar celular” — o resto é com a gente</span></li>
             </ol>
-            <p id="discoveryHint" class="hint">Procurando na rede…</p>
+            <p id="discoveryHint" class="hint">Toque em “Procurar celular” para começar.</p>
           </article>
 
           <article id="pairingCard" class="card" hidden>
@@ -101,12 +107,6 @@
               <p id="techCode" class="mono"></p>
             </details>
           </article>
-
-          <div id="actions" class="actions">
-            <button id="primaryBtn" class="primary-btn" type="button">Procurar celular</button>
-            <button id="secondaryBtn" class="secondary-btn" type="button">Inserir IP e porta</button>
-            <button id="tertiaryBtn" class="ghost-btn" type="button" hidden>Copiar diagnóstico</button>
-          </div>
 
           <article id="logsCard" class="card logs-card" hidden>
             <details id="logsDetails" open>

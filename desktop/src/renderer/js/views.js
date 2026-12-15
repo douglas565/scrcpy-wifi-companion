@@ -63,16 +63,23 @@ export function renderState(snapshot, ui = {}) {
   const ill = $('#stateIllustration');
   if (ill) ill.src = ILLUSTRATIONS[state] || ILLUSTRATIONS.DESCONECTADO;
 
+  const pairingVisible = state === 'PAREANDO' || (state === 'DESCOBERTO' && Boolean(ui.localPairing));
+
   const statusTexts = {
-    DESCONECTADO: 'Desconectado · procurando na rede…',
+    DESCONECTADO: 'Desconectado · toque em “Procurar celular”',
     DESCOBERTO: 'Celular encontrado na rede',
-    PAREANDO: 'Pareando…',
+    PAREANDO: 'Digite o código de 6 números',
     CONECTADO: 'Conectado',
     TRANSMITINDO: 'Transmitindo',
     RECONEXIONANDO: 'Reconectando…',
     ERRO: 'Algo saiu do caminho',
   };
-  setText($('#statusText'), statusTexts[state] || state);
+  const statusLabel = pairingVisible
+    ? ui.pairingBusy
+      ? 'Pareando…'
+      : 'Digite o código de 6 números'
+    : statusTexts[state] || state;
+  setText($('#statusText'), statusLabel);
 
   const title = $('#stateTitle');
   const body = $('#stateBody');
@@ -93,8 +100,8 @@ export function renderState(snapshot, ui = {}) {
   const pairingSvc = discoveryServices.find((s) => s.type === 'pairing');
   const discoveredEndpoint = pairingSvc ? `${pairingSvc.host}:${pairingSvc.port}` : '';
 
-  const pairingVisible = state === 'PAREANDO' || (state === 'DESCOBERTO' && Boolean(ui.localPairing));
   show(discoveryCard, state === 'DESCONECTADO' || state === 'DESCOBERTO');
+  if (app) app.dataset.pairing = pairingVisible ? 'true' : 'false';
   show(pairingCard, pairingVisible);
   show(reconnectCard, state === 'RECONEXIONANDO');
   show(deviceCard, Boolean(device) && ['CONECTADO', 'TRANSMITINDO', 'RECONEXIONANDO'].includes(state));
@@ -106,12 +113,13 @@ export function renderState(snapshot, ui = {}) {
 
   if (state === 'DESCONECTADO' && !ui.localPairing) {
     setText(title, 'Vamos conectar seu celular');
-    setText(body, 'Deixe o celular e o PC na mesma rede Wi-Fi. O app encontra o aparelho sozinho e inicia o espelhamento com vídeo e áudio.');
-    setText(discoveryHint, 'Procurando na rede…');
-  } else if (state === 'DESCOBERTO' || (state === 'DESCONECTADO' && ui.localPairing)) {
+    setText(body, 'Deixe o celular e o PC na mesma rede Wi-Fi. Toque em “Procurar celular” para o app encontrar o aparelho e iniciar o espelhamento com vídeo e áudio.');
+    setText(discoveryHint, 'Toque em “Procurar celular” para começar.');
+  } else if ((state === 'DESCOBERTO' && !ui.localPairing) || (state === 'DESCONECTADO' && ui.localPairing)) {
     setText(title, 'Celular encontrado');
     setText(body, `Encontramos ${deviceLabel} em ${discoveredEndpoint || 'um endereço na rede'}. Toque em “Parear” para digitar o código de 6 números que aparece no celular.`);
-  } else if (state === 'PAREANDO' || (state === 'DESCOBERTO' && ui.localPairing)) {
+    if (!pairingVisible) setText(discoveryHint, 'Celular encontrado. Toque em “Parear” e digite o código de 6 números.');
+  } else if (pairingVisible) {
     setText(title, 'Digite o código do celular');
     setText(body, 'No celular, abra Configurações → Sistema → Opções do desenvolvedor → Depuração sem fio → Parear dispositivo com código de pareamento. Digite os 6 números abaixo.');
   } else if (state === 'CONECTADO') {
