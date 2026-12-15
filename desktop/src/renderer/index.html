@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scrcpy Wi-Fi Companion</title>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/states.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="header">
+        <span class="brand"><img src="assets/icon.svg" alt="" width="20" height="20" /> Scrcpy Wi-Fi</span>
+        <span id="statusPill" class="status-pill" role="status" aria-live="polite">Desconectado</span>
+      </header>
+      <main id="view" class="view" aria-live="polite">
+        <section class="card">
+          <h1 class="title">Vamos conectar seu celular</h1>
+          <p class="body" id="heroBody">Carregando…</p>
+        </section>
+        <section class="card" id="logCard">
+          <h2 class="heading">Registro</h2>
+          <pre id="logPanel" class="log-panel">Nada por aqui ainda. Os eventos da conexão aparecem aqui.</pre>
+        </section>
+      </main>
+      <footer id="footer" class="footer">Versão 0.1.0</footer>
+    </div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

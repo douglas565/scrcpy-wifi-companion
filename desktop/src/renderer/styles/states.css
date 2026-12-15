@@ -1,0 +1,46 @@
+/* Variantes visuais por estado (aplicadas via data-state no #app). */
+[data-state="DESCONECTADO"] .status-pill {
+  color: var(--text-muted);
+}
+
+[data-state="DESCOBERTO"] .status-pill {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+[data-state="PAREANDO"] .status-pill,
+[data-state="RECONEXIONANDO"] .status-pill {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+[data-state="CONECTADO"] .status-pill {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+[data-state="TRANSMITINDO"] .status-pill {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+[data-state="ERRO"] .status-pill {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-state="RECONEXIONANDO"] .status-pill {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+}

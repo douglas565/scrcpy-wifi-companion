@@ -1,0 +1,2 @@
+List of devices attached
+adb-14141FDF600081-TnSdi9._adb-tls-connect._tcp	device product:shiba model:Pixel_8 device:shiba transport_id:2

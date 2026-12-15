@@ -1,0 +1,25 @@
+{
+  "name": "scrcpy-wifi-companion",
+  "version": "0.1.0",
+  "description": "Espelhamento scrcpy por Wi-Fi no Windows",
+  "main": "src/main/main.js",
+  "author": "Douglas",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "fetch:scrcpy": "node scripts/fetch-scrcpy.mjs",
+    "verify:checksums": "node scripts/verify-checksums.mjs",
+    "bundle:apk": "node scripts/bundle-apk.mjs",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

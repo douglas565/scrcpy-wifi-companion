@@ -1,0 +1,30 @@
+appId: com.douglas565.scrcpywificompanion
+productName: Scrcpy Wi-Fi Companion
+artifactName: ScrcpyWifiCompanion-Setup-${version}.${ext}
+directories:
+  output: dist
+files:
+  - src/**
+  - package.json
+  - LICENSE
+extraResources:
+  - from: vendor/scrcpy-win64-v5.1
+    to: vendor/scrcpy
+  - from: resources/companion.apk
+    to: companion.apk
+  - from: resources/icon.ico
+    to: icon.ico
+win:
+  target: nsis
+  arch:
+    - x64
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Scrcpy Wi-Fi
+  artifactName: ScrcpyWifiCompanion-Setup-${version}.${ext}
+asar: true
+publish: null
