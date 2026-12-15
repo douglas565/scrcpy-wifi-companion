@@ -2,7 +2,7 @@
 
 Aplicativo para **Windows 10/11 x64** que espelha a tela e o áudio de um celular **Android 11+** no PC pelo Wi‑Fi, usando o [scrcpy](https://github.com/Genymobile/scrcpy) — sem cabo e sem precisar digitar IP e porta a cada conexão. Inclui um **app companheiro Android** que mantém a Depuração sem fio ligada (inclusive depois de reiniciar o celular).
 
-> Status: **F4 (local)** — UI revisada, `npm test` 89/89, JUnit 25/25, empacotamento `dist:win` (NSIS x64 com APK e scrcpy embutidos) e release local em `release/0.1.0/`. Ainda **pendente para a F5**: CI no GitHub, publicação do repositório e teste em aparelho físico (ver “Limitações” e “Solução de problemas”).
+> Status: **v0.1.0 publicada** — repositório público, CI do GitHub Actions verde (ubuntu → testes JUnit + APK; windows → `npm test` + `.exe` NSIS) e Release [v0.1.0](https://github.com/douglas565/scrcpy-wifi-companion/releases/tag/v0.1.0) com o instalador, o APK e os hashes. `npm test` 89/89. **Pendente**: teste em aparelho físico (ver “Limitações” e “Solução de problemas”).
 
 ## O que vem no pacote
 
