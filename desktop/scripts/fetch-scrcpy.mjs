@@ -94,8 +94,13 @@ mkdirSync(extractTmp, { recursive: true });
 
 let extract;
 if (process.platform === 'win32') {
-  extract = spawnSync('powershell.exe', ['-NoProfile', '-Command',
-    `Expand-Archive -LiteralPath '${zipPath}' -DestinationPath '${extractTmp}' -Force`], { stdio: 'inherit' });
+  // tar.exe (bsdtar, nativo do Windows 10+) extrai zip sem depender do Expand-Archive,
+  // que no PowerShell 7 falha com "Cannot find an overload for ExtractToDirectory".
+  extract = spawnSync('tar', ['-xf', zipPath, '-C', extractTmp], { stdio: 'inherit' });
+  if (extract.status !== 0 || extract.error) {
+    extract = spawnSync('powershell.exe', ['-NoProfile', '-Command',
+      `Expand-Archive -LiteralPath '${zipPath}' -DestinationPath '${extractTmp}' -Force`], { stdio: 'inherit' });
+  }
 } else {
   extract = spawnSync('unzip', ['-q', '-o', zipPath, '-d', extractTmp], { stdio: 'inherit' });
 }
