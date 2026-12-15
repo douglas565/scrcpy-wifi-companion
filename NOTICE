@@ -1,0 +1,33 @@
+Scrcpy Wi-Fi Companion 0.1.0
+Copyright (c) 2026 Douglas
+
+Este produto é software livre sob a licença MIT (ver LICENSE).
+
+Componentes de terceiros redistribuídos ou usados por este produto
+---------------------------------------------------------------------------
+
+1. scrcpy 5.1 (https://github.com/Genymobile/scrcpy)
+   Copyright (c) 2018 Genymobile, 2018-2026 Romain Vimont
+   Licença: Apache License 2.0 (ver docs/licenses/Apache-2.0.txt; no
+   instalador Windows o texto também acompanha os binários em
+   resources/vendor/scrcpy/LICENSE.txt).
+   Inclui os binários scrcpy.exe, scrcpy-server e bibliotecas DLL do
+   pacote oficial scrcpy-win64-v5.1.
+
+2. Android SDK Platform-Tools / adb 37.0.4
+   Copyright (c) The Android Open Source Project
+   Licença: Apache License 2.0 (mesmo texto em docs/licenses/Apache-2.0.txt).
+   O adb.exe e as DLLs AdbWinApi.dll/AdbWinUsbApi.dll redistribuídos aqui
+   acompanham o pacote oficial do scrcpy para Windows.
+
+3. Electron 45.7.0 / Chromium
+   Copyright (c) Electron contributors; Copyright (c) Chromium authors
+   Licenças: MIT (Electron) e BSD-style (Chromium). O instalador Windows
+   inclui os textos em LICENSE.electron.txt e LICENSES.chromium.html nas
+   pastas de instalação do aplicativo.
+
+4. Fontes e ícones próprios deste projeto (SVG em desktop/src/renderer/assets)
+   Licença: MIT, salvo indicado em contrário.
+
+Este arquivo de NOTICE é informativo e não altera os termos das licenças
+originais de cada componente.

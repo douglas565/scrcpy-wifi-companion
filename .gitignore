@@ -4,6 +4,7 @@ desktop/dist/
 desktop/vendor/
 desktop/resources/companion.apk
 desktop/downloaded-apk/
+release/
 *.log
 npm-debug.log*
 

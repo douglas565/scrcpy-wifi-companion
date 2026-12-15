@@ -14,10 +14,14 @@ extraResources:
     to: companion.apk
   - from: resources/icon.ico
     to: icon.ico
+  - from: ../LICENSE
+    to: LICENSE
+  - from: ../NOTICE
+    to: NOTICE
+  - from: ../docs/licenses/Apache-2.0.txt
+    to: licenses/Apache-2.0.txt
 win:
   target: nsis
-  arch:
-    - x64
   icon: resources/icon.ico
 nsis:
   oneClick: false
