@@ -2,7 +2,7 @@
 
 Aplicativo Windows + app companheiro Android para espelhar o celular no PC via Wi‑Fi com o [scrcpy](https://github.com/Genymobile/scrcpy), sem cabo e sem digitar IP/porta.
 
-> Status: **F1 — esqueleto** (repo, toolchain, scaffolds que compilam, scripts de fetch/checksum, workflow de build e testes de parser/backoff/sanitização). As fases seguintes estão na `docs/SPEC-tecnica.md` §10.
+> Status: **F2 — APK completo** (descoberta NsdManager, CompanionService com política/consentimento/notificação, UI pt‑BR completa, 25 testes JUnit verdes, `runs/` com provas) e spike registrado em `docs/spike/resultados.md` (bloqueio explícito: sem aparelho/KVM no LXC 100; veredito go condicional). O desktop (F3) está na `docs/SPEC-tecnica.md` §10.
 
 ## Estrutura
 
